@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://digilapipk.sumbarprov.go.id/sitemap.xml
