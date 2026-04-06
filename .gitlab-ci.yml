@@ -1,0 +1,21 @@
+stages:
+  - image-building
+  - deploy-dev
+  - manage-dev
+  - deploy-prod
+  - manage-prod
+
+variables:
+  CICD_BRANCH: master
+  PORT_IN_CONTAINER: 80
+  # Untuk environment development
+  SERVICES_PORT_DEV: 7930
+  SERVICES_ENV_DEV: deploy/dev.env
+  # Untuk environment production
+  SERVICES_PORT_PROD: 7931
+  SERVICES_ENV_PROD: deploy/prod.env
+
+include:
+  - project: "devops/configuration/deploy-apps-internal"
+    ref: master
+    file: "/deploy.yml"
